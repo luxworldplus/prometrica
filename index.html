@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecting to M€₺RIC...</title>
+  <!-- Meta refresh fallback for environments that block JS redirects -->
+  <meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbxKbgKJMQHsDPE_nrnrAKd7uMMD6uYHtFaWHbKob6sC6rA1v4RFwQS9MK-MV1aCUn8OeA/exec?pli=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0a0014] text-[#e6d6ff] flex items-center justify-center p-4">
+  <div class="w-full max-w-md bg-[#150022] border border-[#3a0058] rounded-2xl p-6 text-center shadow-xl">
+    <h1 class="text-xl font-bold text-[#d46bff] mb-2">Redirecting to M€₺RIC</h1>
+    <p class="text-sm text-[#e6d6ff]/80 mb-5">
+      Taking you to your Google Apps Script Web App...
+    </p>
+    <a
+      id="directLink"
+      href="https://script.google.com/macros/s/AKfycbxKbgKJMQHsDPE_nrnrAKd7uMMD6uYHtFaWHbKob6sC6rA1v4RFwQS9MK-MV1aCUn8OeA/exec?pli=1"
+      class="inline-block w-full py-3 px-4 rounded-lg bg-[#a020f0] hover:bg-[#d46bff] text-white font-semibold transition"
+    >
+      Open M€₺RIC Now
+    </a>
+  </div>
+
+  <script>
+    // Immediate top-level redirect using your Apps Script URL
+    const TARGET_URL = "https://script.google.com/macros/s/AKfycbxKbgKJMQHsDPE_nrnrAKd7uMMD6uYHtFaWHbKob6sC6rA1v4RFwQS9MK-MV1aCUn8OeA/exec?pli=1";
+    try {
+      window.location.replace(TARGET_URL);
+    } catch (err) {
+      // Fallback link remains visible if restricted by sandbox/iframe rules
+      console.warn("Automatic redirect blocked:", err);
+    }
+  </script>
+</body>
+</html>
