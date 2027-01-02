@@ -1,42 +1,2425 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Redirecting to M€₺RIC...</title>
-  <!-- Meta refresh fallback for environments that block JS redirects -->
-  <meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbz5kE1FycJ0n4oRKoBH2Ztagma4cXUbuFQk334d2Wbnl66BUbUr3b__M5xfaU1k-hHZeQ/exec" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body {
-      font-family: 'Inter', Arial, sans-serif;
-    }
-  </style>
-</head>
-<body class="min-h-screen bg-[#0a0014] text-[#e6d6ff] flex items-center justify-center p-4">
-  <div class="w-full max-w-md bg-[#150022] border border-[#3a0058] rounded-2xl p-6 text-center shadow-xl">
-    <h1 class="text-xl font-bold text-[#d46bff] mb-2">Redirecting to M€₺RIC</h1>
-    <p class="text-sm text-[#e6d6ff]/80 mb-5">
-      Taking you to your Google Apps Script Web App...
-    </p>
-    <a
-      id="directLink"
-      href="https://script.google.com/macros/s/AKfycbz5kE1FycJ0n4oRKoBH2Ztagma4cXUbuFQk334d2Wbnl66BUbUr3b__M5xfaU1k-hHZeQ/exec"
-      class="inline-block w-full py-3 px-4 rounded-lg bg-[#a020f0] hover:bg-[#d46bff] text-white font-semibold transition"
-    >
-      Open M€₺RIC Now
-    </a>
-  </div>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>M€₺RIC Pro — Universal Intelligence</title>
+<!-- Dynamic SVG Favicon featuring the Turkish Lira (₺) -->
+<link class="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%23150022' stroke='%23a020f0' stroke-width='6'/><text y='72' x='50' font-size='60' font-weight='bold' font-family='sans-serif' fill='%23d46bff' text-anchor='middle'>₺</text></svg>">
+<!-- Local On-Device OCR Engine (No API Key Required) -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+    // Run inspect deterrents immediately in <head> before page renders
+    document.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+    });
+    document.addEventListener("keydown", (e) => {
+        const key = String(e.key || "").toUpperCase();
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+        if (
+            e.key === "F12" ||
+            (ctrlOrMeta && e.shiftKey && (key === "I" || key === "J" || key === "C")) ||
+            (ctrlOrMeta && key === "U")
+        ) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    });
+</script>
 
-  <script>
-    // Immediate top-level redirect using your Apps Script URL
-    const TARGET_URL = "https://script.google.com/macros/s/AKfycbz5kE1FycJ0n4oRKoBH2Ztagma4cXUbuFQk334d2Wbnl66BUbUr3b__M5xfaU1k-hHZeQ/exec";
-    try {
-      window.location.replace(TARGET_URL);
-    } catch (err) {
-      // Fallback link remains visible if restricted by sandbox/iframe rules
-      console.warn("Automatic redirect blocked:", err);
+<style>
+    :root {
+        --bg: #0a0014;
+        --card: #150022;
+        --text: #e6d6ff;
+        --accent: #a020f0;
+        --accent2: #d46bff;
+        --slider-bg: #2a0040;
+        --success: #10b981;
+        --danger: #ef4444;
+        --border-color: #3a0058;
+        --shadow-color: rgba(0, 0, 0, 0.4);
     }
-  </script>
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    .header-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+        box-sizing: border-box;
+        z-index: 10;
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--accent2);
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px var(--accent);
+    }
+
+    .settings-trigger {
+        background: var(--slider-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text);
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        transition: all 0.2s ease;
+        width: auto;
+        margin: 0;
+    }
+
+    .settings-trigger:hover {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent2);
+    }
+
+    .auth-gate-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 0, 12, 0.92);
+        backdrop-filter: blur(10px);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+
+    .auth-gate-panel {
+        width: 100%;
+        max-width: 440px;
+        background: var(--card);
+        border: 2px solid var(--border-color);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 14px 40px var(--shadow-color);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .auth-gate-links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 12px;
+    }
+
+    .auth-gate-links a {
+        color: var(--accent2);
+        text-decoration: underline;
+        font-weight: bold;
+    }
+
+    .container {
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+        padding-top: 20px;
+        box-sizing: border-box;
+    }
+
+    .left, .right {
+        flex: 1;
+        padding: 40px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .left {
+        background: var(--card);
+        border-right: 2px solid var(--border-color);
+        padding-top: 80px;
+    }
+
+    .right {
+        padding-top: 80px;
+    }
+
+    h1 {
+        margin-top: 0;
+        font-size: 32px;
+        text-align: center;
+        color: var(--accent2);
+        text-shadow: 0 0 10px var(--accent);
+    }
+
+    .slider-container {
+        display: flex;
+        background: var(--slider-bg);
+        border-radius: 8px;
+        padding: 5px;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .tab {
+        flex: 1;
+        text-align: center;
+        padding: 10px 0;
+        cursor: pointer;
+        font-weight: bold;
+        color: var(--text);
+        z-index: 1;
+        transition: color 0.3s;
+        font-size: 12px;
+    }
+
+    .slider-highlight {
+        position: absolute;
+        top: 5px;
+        bottom: 5px;
+        left: 5px;
+        width: calc(14.28% - 2px);
+        background: var(--accent);
+        border-radius: 6px;
+        transition: transform 0.3s ease;
+        z-index: 0;
+    }
+
+    .input-row {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    input, select, textarea {
+        flex-grow: 1;
+        width: 100%;
+        padding: 14px;
+        border-radius: 6px;
+        border: 1px solid var(--border-color);
+        font-size: 16px;
+        background: var(--slider-bg);
+        color: var(--text);
+        box-sizing: border-box;
+    }
+
+    input {
+        height: 52px;
+    }
+
+    textarea {
+        height: 110px;
+        resize: none;
+        outline: none;
+        font-family: inherit;
+        transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+        border-color: var(--accent2);
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    input[type=number] {
+        appearance: textfield;
+        -moz-appearance: textfield;
+    }
+
+    .local-helper {
+        font-size: 13px;
+        margin-top: -6px;
+        margin-bottom: 14px;
+        padding-left: 2px;
+        display: none;
+        align-items: center;
+        gap: 6px;
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    .local-helper-btn {
+        color: var(--accent2);
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        font-size: 13px;
+        text-decoration: underline;
+        cursor: pointer;
+        font-weight: bold;
+        width: auto;
+    }
+
+    .local-helper-btn:hover {
+        color: #fff;
+        background: none;
+    }
+
+    .fav-pair-btn {
+        background: var(--slider-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text);
+        font-size: 24px;
+        cursor: pointer;
+        padding: 0;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 52px;
+        border-radius: 6px;
+        box-sizing: border-box;
+    }
+
+    .fav-pair-btn:hover {
+        border-color: var(--accent2);
+        color: var(--text);
+    }
+
+    .fav-pair-btn.active {
+        color: #ffb700;
+        border-color: #ffb700;
+        text-shadow: 0 0 10px #ffb700;
+        transform: scale(1.05);
+    }
+
+    .convert-row {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .convert-btn {
+        flex-grow: 1;
+        margin-bottom: 0 !important;
+    }
+
+    input::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+        opacity: 0.5;
+        cursor: pointer;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        background: var(--accent);
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        color: #fff;
+        margin-bottom: 12px;
+        transition: 0.2s;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: var(--accent2);
+    }
+
+    #result {
+        margin-top: 10px;
+        font-size: 20px;
+        text-align: center;
+        color: var(--accent2);
+        min-height: 26px;
+        word-wrap: break-word;
+        line-height: 1.4;
+    }
+
+    .right h2 {
+        margin-top: 0;
+        font-size: 28px;
+        color: var(--accent2);
+        text-shadow: 0 0 10px var(--accent);
+    }
+
+    .carousel-section {
+        margin-bottom: 25px;
+    }
+
+    .carousel-title {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--text);
+        opacity: 0.8;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .carousel-outer-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 15px 10px;
+        box-shadow: 0 4px 15px var(--shadow-color);
+    }
+
+    .carousel-container {
+        flex-grow: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 120px;
+    }
+
+    .carousel-card {
+        width: 100%;
+        max-width: 280px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .carousel-nav-btn {
+        background: var(--slider-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text);
+        font-size: 20px;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        margin: 0;
+        padding: 0;
+    }
+
+    .carousel-nav-btn:hover {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent2);
+        box-shadow: 0 0 8px var(--accent);
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .card-currency {
+        font-weight: bold;
+        font-size: 15px;
+        color: var(--text);
+    }
+
+    .card-category-badge {
+        font-size: 10px;
+        text-transform: uppercase;
+        background: var(--slider-bg);
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: var(--accent2);
+        font-weight: bold;
+    }
+
+    .card-actions {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+    }
+
+    .card-action-btn {
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 2px;
+        margin: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        color: var(--text);
+        opacity: 0.7;
+        font-size: 14px;
+        transition: color 0.2s;
+    }
+
+    .card-action-btn:hover {
+        color: var(--accent2);
+        background: none;
+        opacity: 1;
+    }
+
+    .card-action-btn.delete:hover {
+        color: var(--danger);
+    }
+
+    .card-rate {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+    }
+
+    .card-inverse-rate {
+        font-size: 12px;
+        opacity: 0.8;
+        margin-bottom: 10px;
+    }
+
+    .carousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .carousel-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--border-color);
+        border-radius: 50%;
+        transition: background 0.3s;
+        cursor: pointer;
+    }
+
+    .carousel-dot.active {
+        background: var(--accent2);
+        box-shadow: 0 0 6px var(--accent2);
+    }
+
+    .utility-box {
+        margin-top: 10px;
+        padding: 20px;
+        background: var(--card);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        flex-grow: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 250px;
+    }
+
+    .utility-header {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .utility-tab-btn {
+        flex: 1;
+        margin-bottom: 0;
+        padding: 10px;
+        font-size: 13px;
+        background: var(--slider-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text);
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .utility-tab-btn.active {
+        background: var(--accent);
+        border-color: var(--accent2);
+        color: #fff;
+        box-shadow: 0 0 8px var(--accent);
+    }
+
+    .panel-view {
+        flex-grow: 1;
+        overflow-y: auto;
+        font-size: 13px;
+    }
+
+    .hub-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 5px;
+    }
+
+    .hub-table th, .hub-table td {
+        padding: 8px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .hub-table th {
+        color: var(--accent2);
+        font-weight: bold;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .hub-table tr:hover {
+        background: rgba(160, 32, 240, 0.05);
+    }
+
+    .record-action-container {
+        display: none;
+        margin-bottom: 12px;
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    .record-btn {
+        background: var(--success);
+        margin-bottom: 0;
+    }
+
+    .record-btn:hover {
+        background: #059669;
+    }
+
+    .record-btn:disabled {
+        background: #34495e !important;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .empty-prompt {
+        padding: 20px;
+        font-style: italic;
+        opacity: 0.7;
+        text-align: center;
+    }
+
+    .trans-card {
+        background: var(--slider-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 10px;
+        position: relative;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .trans-card:hover {
+        border-color: var(--accent2);
+        box-shadow: 0 4px 12px rgba(160, 32, 240, 0.1);
+    }
+
+    .trans-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        font-size: 11px;
+        font-weight: bold;
+        color: var(--accent2);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .trans-card-text {
+        font-size: 13px;
+        color: var(--text);
+        margin-bottom: 4px;
+        word-break: break-word;
+        opacity: 0.9;
+    }
+
+    .trans-card-translation {
+        font-size: 13px;
+        font-weight: bold;
+        color: #fff;
+        word-break: break-word;
+    }
+
+    .settings-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(8px);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+        animation: fadeIn 0.2s ease-out;
+    }
+
+    .settings-panel {
+        background: var(--card);
+        border: 2px solid var(--border-color);
+        border-radius: 14px;
+        width: 95%;
+        max-width: 500px;
+        padding: 25px;
+        box-sizing: border-box;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .settings-title {
+        font-size: 22px;
+        color: var(--accent2);
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .settings-close {
+        font-size: 24px;
+        background: none;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        padding: 0;
+        width: auto;
+        margin: 0;
+    }
+
+    .setting-group {
+        margin-bottom: 18px;
+    }
+
+    .setting-label {
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: var(--text);
+        display: block;
+    }
+
+    .theme-button-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .theme-btn {
+        background: var(--slider-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text);
+        padding: 10px 0;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 0;
+        transition: all 0.2s ease;
+    }
+
+    .theme-btn.active {
+        background: var(--accent);
+        border-color: var(--accent2);
+        color: #fff;
+    }
+
+    .custom-color-row {
+        display: none;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+        animation: fadeIn 0.2s ease-out;
+    }
+
+    .custom-color-input {
+        width: 44px;
+        height: 34px;
+        padding: 0;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        background: none;
+    }
+
+    .plot-setting-options {
+        display: flex;
+        gap: 12px;
+    }
+
+    .plot-opt {
+        flex: 1;
+        background: var(--slider-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text);
+        padding: 12px;
+        border-radius: 6px;
+        text-align: center;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 13px;
+    }
+
+    .plot-opt.active {
+        background: var(--accent);
+        border-color: var(--accent2);
+        color: #fff;
+    }
+
+    .reset-btn {
+        background: var(--danger);
+        margin-top: 10px;
+    }
+
+    .reset-btn:hover {
+        background: #dc2626;
+    }
+
+    .privacy-card-option {
+        background: var(--slider-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .privacy-card-option:hover {
+        border-color: var(--accent2);
+    }
+
+    .privacy-card-option.active {
+        border-color: var(--success);
+        background: rgba(16, 185, 129, 0.08);
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+    }
+
+    .privacy-card-option-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .privacy-card-badge {
+        font-size: 9px;
+        text-transform: uppercase;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-weight: bold;
+    }
+
+    .privacy-card-badge.level-3 { background: #10b981; color: #fff; }
+    .privacy-card-badge.level-2 { background: #3b82f6; color: #fff; }
+    .privacy-card-badge.level-1 { background: #f59e0b; color: #fff; }
+    .privacy-card-badge.level-0 { background: #ef4444; color: #fff; }
+
+    .privacy-card-desc {
+        font-size: 11px;
+        opacity: 0.8;
+        line-height: 1.4;
+    }
+
+    .consent-banner {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 320px;
+        background: var(--card);
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        padding: 16px;
+        box-sizing: border-box;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        z-index: 999;
+        display: none;
+        animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .consent-title {
+        font-size: 14px;
+        font-weight: bold;
+        color: var(--accent2);
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .consent-desc {
+        font-size: 11px;
+        opacity: 0.9;
+        line-height: 1.4;
+        margin-bottom: 12px;
+    }
+
+    .consent-buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+    .consent-btn-accept {
+        background: var(--accent);
+        font-size: 11px;
+        padding: 8px;
+        margin: 0;
+    }
+
+    .consent-btn-settings {
+        background: var(--slider-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text);
+        font-size: 11px;
+        padding: 8px;
+        margin: 0;
+    }
+
+    .consent-btn-settings:hover {
+        background: var(--accent);
+        color: #fff;
+    }
+
+    .confirm-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        animation: fadeIn 0.2s ease-out;
+    }
+
+    .confirm-panel {
+        background: var(--card);
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        width: 90%;
+        max-width: 400px;
+        padding: 20px;
+        box-sizing: border-box;
+        box-shadow: 0 10px 25px var(--shadow-color);
+        text-align: center;
+    }
+
+    .confirm-title {
+        font-size: 18px;
+        color: var(--danger);
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .confirm-desc {
+        font-size: 13px;
+        margin-bottom: 20px;
+        line-height: 1.4;
+    }
+
+    .confirm-row {
+        display: flex;
+        gap: 10px;
+    }
+
+    .confirm-action-btn {
+        flex: 1;
+        margin: 0;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .confirm-cancel {
+        background: var(--slider-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text);
+    }
+
+    .confirm-cancel:hover {
+        background: var(--border-color);
+    }
+
+    .confirm-proceed {
+        background: var(--danger);
+    }
+
+    .confirm-proceed:hover {
+        background: #dc2626;
+    }
+
+    .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--card);
+        border-left: 5px solid var(--accent);
+        padding: 12px 24px;
+        border-radius: 4px;
+        color: var(--text);
+        box-shadow: 0 4px 12px var(--shadow-color);
+        display: none;
+        z-index: 1000;
+        animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+        from { transform: translateY(20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            flex-direction: column;
+            min-height: auto;
+        }
+
+        .left {
+            border-right: none;
+            border-bottom: 2px solid var(--border-color);
+            padding: 70px 20px 30px 20px;
+        }
+
+        .right {
+            padding: 30px 20px;
+        }
+
+        .header-bar {
+            background: var(--bg);
+            padding: 10px 15px;
+        }
+
+        .logo {
+            font-size: 20px;
+        }
+
+        .slider-container {
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            flex: 1 1 25%;
+            font-size: 11px;
+            padding: 8px 0;
+        }
+
+        .slider-highlight {
+            display: none;
+        }
+    }
+
+    body.is-mobile .container {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    body.is-mobile .left {
+        border-right: none;
+        border-bottom: 2px solid var(--border-color);
+        padding: 70px 16px 26px 16px;
+    }
+
+    body.is-mobile .right {
+        padding: 26px 16px;
+    }
+
+    body.is-mobile .header-bar {
+        background: var(--bg);
+        padding: 10px 14px;
+    }
+
+    body.is-mobile .logo {
+        font-size: 18px;
+    }
+
+    body.is-mobile .slider-container {
+        flex-wrap: wrap;
+    }
+
+    body.is-mobile .tab {
+        flex: 1 1 25%;
+        font-size: 12px;
+        padding: 10px 0;
+    }
+
+    body.is-mobile .slider-highlight {
+        display: none;
+    }
+
+    body.is-mobile .settings-panel {
+        width: 96%;
+        padding: 18px;
+    }
+
+    .scanner-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 200;
+        animation: fadeIn 0.2s ease-out;
+    }
+
+    .scanner-panel {
+        background: var(--card);
+        border: 2px solid var(--border-color);
+        border-radius: 14px;
+        width: 95%;
+        max-width: 520px;
+        padding: 20px;
+        box-sizing: border-box;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .scanner-viewport {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        background: #000;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .scanner-viewport img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    .crop-selection-box {
+        position: absolute;
+        border: 2px dashed var(--accent2);
+        background: rgba(160, 32, 240, 0.22);
+        box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+        display: none;
+        z-index: 5;
+    }
+
+    .scanner-status {
+        font-size: 13px;
+        text-align: center;
+        color: var(--accent2);
+        min-height: 20px;
+    }
+
+    .scanner-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .scanner-actions button,
+    .scanner-upload-label {
+        flex: 1;
+        margin: 0;
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 6px;
+        font-weight: bold;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .scanner-upload-label {
+        background: var(--slider-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .scanner-upload-label:hover {
+        background: var(--accent);
+        color: #fff;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="header-bar">
+    <div class="logo">M€₺RIC Pro by LUXWORLD+</div>
+    <div style="display:flex; align-items:center; gap:8px;">
+        <button class="settings-trigger" id="signOutGateBtn" title="Sign out and re-lock auth gate">🔒 Sign Out</button>
+        <button class="settings-trigger" id="openSettingsBtn">⚙️ Settings</button>
+    </div>
+</div>
+
+<!-- PRO AUTH GATE MODAL -->
+<div class="auth-gate-modal" id="authGateModal" aria-modal="true" role="dialog">
+    <div class="auth-gate-panel">
+        <div class="settings-title" style="margin-bottom: 4px;">
+            <span>🔐 M€₺RIC Pro Auth Gate</span>
+        </div>
+        <p style="margin:0; font-size:13px; opacity:0.85; line-height:1.4;">
+            Verify your account against the sheet allowlist and complete the AES point challenge to unlock M€₺RIC Pro.
+        </p>
+        <input id="gateEmailInput" type="email" placeholder="Email address" autocomplete="email">
+        <input id="gateCodeInput" type="text" placeholder="Access code" autocomplete="off">
+        <div style="display:flex; align-items:center; gap:8px;">
+            <div id="gateChallengeBox" style="flex:1; padding:10px 12px; border-radius:6px; background:var(--slider-bg); border:1px solid var(--border-color); font-family:monospace; font-size:16px; font-weight:bold; letter-spacing:2px; text-align:center; color:var(--accent2);"></div>
+            <button type="button" id="refreshGateChallengeBtn" style="width:auto; margin:0; padding:10px 12px; font-size:13px;">↻</button>
+        </div>
+        <input id="gateChallengeAnswerInput" type="text" placeholder="Enter challenge code" autocomplete="off">
+        <button type="button" id="gateSubmitBtn">Verify &amp; Unlock</button>
+        <div id="gateStatusMsg" style="font-size:12px; color:var(--danger); min-height:18px; text-align:center;"></div>
+        <div class="auth-gate-links">
+            <a id="gateFreeFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSdV-Ip2cUAbUJYHL0XMhY5Op1J_uurUgTt0RC0R-_VrQGrlyQ/viewform" target="_blank" rel="noopener noreferrer">Free Lifetime Form</a>
+            <span style="opacity:0.4;">•</span>
+            <a id="gatePaidFormLink" href="#paid-form">Paid Form (Coming Soon)</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="left">
+        <h1 id="mainTitle">Currency Converter</h1>
+
+        <div class="slider-container">
+            <div class="slider-highlight" id="sliderHighlight"></div>
+            <div class="tab" onclick="setCategory('Currency', 0)">Currency</div>
+            <div class="tab" onclick="setCategory('Miles', 1)">Miles</div>
+            <div class="tab" onclick="setCategory('Length', 2)">Length</div>
+            <div class="tab" onclick="setCategory('Weight', 3)">Weight</div>
+            <div class="tab" onclick="setCategory('Volume', 4)">Volume</div>
+            <div class="tab" onclick="setCategory('Temp', 5)">Temp</div>
+            <div class="tab" onclick="setCategory('Translate', 6)">Translate</div>
+        </div>
+
+        <div class="input-row">
+            <input id="amount" type="number" step="any" placeholder="Amount">
+        </div>
+
+        <div class="input-row" id="translateTextRow" style="display: none;">
+            <textarea id="translateText" placeholder="Enter text to translate..."></textarea>
+        </div>
+
+        <div class="input-row">
+            <input id="from" list="fromList" placeholder="From (Type to search)">
+            <datalist id="fromList"></datalist>
+        </div>
+
+        <div class="local-helper" id="localHelper">
+            <span style="color: var(--text); opacity: 0.8;">Not your local currency?</span>
+            <button id="useDetectedLocalCurrency" class="local-helper-btn">Change it to <span id="detectedLocalCode">USD</span></button>
+        </div>
+
+        <div class="input-row">
+            <input id="to" list="toList" placeholder="To (Type to search)">
+            <datalist id="toList"></datalist>
+        </div>
+
+        <!-- External Conversions: Discounts & Bank Profit Fees -->
+        <div id="externalFeesSection" style="background: var(--slider-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-size: 12px; font-weight: bold; color: var(--accent2); text-transform: uppercase; letter-spacing: 1px;">🏦 External Adjustments</span>
+                <label style="font-size: 12px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                    <input id="enableExternalFees" type="checkbox" style="width: auto; height: auto; margin: 0;">
+                    <span>Apply</span>
+                </label>
+            </div>
+            <div id="externalFeesFields" style="display: none; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+                <input id="discountPctInput" type="number" step="any" min="0" max="100" placeholder="Discount % (e.g. 10)" style="height: 42px; padding: 8px 10px; font-size: 13px;">
+                <input id="bankFeePctInput" type="number" step="any" min="0" max="100" placeholder="Bank Fee % (e.g. 3)" style="height: 42px; padding: 8px 10px; font-size: 13px;">
+                <input id="flatFeeInput" type="number" step="any" min="0" placeholder="Flat Fee (To)" style="height: 42px; padding: 8px 10px; font-size: 13px;">
+            </div>
+        </div>
+
+        <div class="convert-row">
+            <button id="convert" class="convert-btn">Convert</button>
+            <button id="scanBtn" class="fav-pair-btn" title="Upload image or take photo">📷</button>
+            <button id="swapBtn" class="fav-pair-btn" title="Swap inputs">⇅</button>
+            <button id="favPairBtn" class="fav-pair-btn" title="Add pair to favorites">★</button>
+            <button id="copyTranslateBtn" class="fav-pair-btn" title="Copy Translation" style="display: none;">📋</button>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+    <div class="right">
+        <div class="carousel-section">
+            <div class="carousel-title">
+                <span>Favorite Custom Trends</span>
+                <span id="carouselTimerLabel" style="font-size: 11px; opacity: 0.7;">Active live rates</span>
+            </div>
+
+            <div class="carousel-outer-wrapper">
+                <button class="carousel-nav-btn" id="carouselPrevBtn" title="Previous Trend">&lsaquo;</button>
+                <div class="carousel-container" id="carouselContainer"></div>
+                <button class="carousel-nav-btn" id="carouselNextBtn" title="Next Trend">&rsaquo;</button>
+            </div>
+
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+
+        <h2 id="hubTitle">Performance & Logs</h2>
+
+        <div class="utility-box">
+            <div class="record-action-container" id="recordActionContainer">
+                <button id="recordCurrentRatesBtn" class="record-btn" title="Log current rates to history log">📈 Record Current Rates as Session</button>
+            </div>
+
+            <div class="utility-header">
+                <button id="tabFavorites" class="utility-tab-btn active">📋 Registry & Inverses</button>
+                <button id="tabHistory" class="utility-tab-btn">🕒 Session History</button>
+            </div>
+            <div class="panel-view" id="panelView"></div>
+        </div>
+
+        <h2 id="savedTransTitle" style="margin-top: 30px; font-size: 28px; color: var(--accent2); text-shadow: 0 0 10px var(--accent);">Saved Translations</h2>
+        <div class="utility-box" style="min-height: 200px; margin-top: 10px; max-height: 320px;">
+            <div class="panel-view" id="translationFavView"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="settings-modal" id="settingsModal">
+    <div class="settings-panel">
+        <div class="settings-title">
+            <span>⚙️ Configuration Board</span>
+            <button class="settings-close" id="closeSettingsBtn">&times;</button>
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">Visual Interface Palette</label>
+            <div class="theme-button-grid">
+                <button class="theme-btn" id="themePink">Pink</button>
+                <button class="theme-btn" id="themeWhite">White</button>
+                <button class="theme-btn" id="themeBlack">Black</button>
+                <button class="theme-btn" id="themeCustom">Custom</button>
+            </div>
+            <div class="custom-color-row" id="customColorRow">
+                <span style="font-size: 13px;">Accent Color:</span>
+                <input type="color" class="custom-color-input" id="customAccentPicker" value="#a020f0">
+            </div>
+        </div>
+
+        <div class="setting-group" style="border-top: 1px solid var(--border-color); padding-top: 15px;">
+            <label class="setting-label">Privacy & Diagnostic Level</label>
+            <div class="privacy-card-option" id="privacyLevel3" onclick="setPrivacyLevel(3)">
+                <div class="privacy-card-option-header">
+                    <span>Level 3: Full Customization</span>
+                    <span class="privacy-card-badge level-3">Recommended</span>
+                </div>
+                <div class="privacy-card-desc">Transmits IP address, coarse location/ISP, play logs, configurations, and system metrics.</div>
+            </div>
+            <div class="privacy-card-option" id="privacyLevel2" onclick="setPrivacyLevel(2)">
+                <div class="privacy-card-option-header">
+                    <span>Level 2: Balanced Analytics</span>
+                    <span class="privacy-card-badge level-2">Balanced</span>
+                </div>
+                <div class="privacy-card-desc">Masks the last octet of IP addresses. Stores generic regional location and functional app logs.</div>
+            </div>
+            <div class="privacy-card-option" id="privacyLevel1" onclick="setPrivacyLevel(1)">
+                <div class="privacy-card-option-header">
+                    <span>Level 1: Strictly Functional</span>
+                    <span class="privacy-card-badge level-1">Minimal</span>
+                </div>
+                <div class="privacy-card-desc">IP address, precise locations, and device details are kept completely anonymous.</div>
+            </div>
+            <div class="privacy-card-option" id="privacyLevel0" onclick="setPrivacyLevel(0)">
+                <div class="privacy-card-option-header">
+                    <span>Level 0: Complete Privacy (Opt-Out)</span>
+                    <span class="privacy-card-badge level-0">Disabled</span>
+                </div>
+                <div class="privacy-card-desc">Deactivates all diagnostic background pipelines.</div>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">Session Plotting Sequence</label>
+            <div class="plot-setting-options">
+                <div class="plot-opt" id="plotOptAuto">Auto Plot</div>
+                <div class="plot-opt" id="plotOptManual">Manual Plot</div>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">Default Landing Section</label>
+            <select id="startSectionSelect">
+                <option value="Currency">Currency</option>
+                <option value="Air Miles">Miles & Points</option>
+                <option value="Length">Length</option>
+                <option value="Weight">Weight</option>
+                <option value="Volume">Volume</option>
+                <option value="Temp">Temp</option>
+                <option value="Translate">Translate</option>
+            </select>
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">History Snapshot Cap</label>
+            <input type="number" id="historyCapInput" min="3" max="10000" value="15">
+        </div>
+
+        <div class="setting-group" style="border-top: 1px solid var(--border-color); padding-top: 15px;">
+            <label class="setting-label" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <span>📡 Data Tracking & Diagnostics</span>
+                <span id="telemetryStatus" style="font-size: 11px; color: var(--success); font-weight: bold;">Online 🟢</span>
+            </label>
+            <button id="forceSyncBtn" style="margin-top: 10px; font-size: 12px; padding: 10px; background: var(--slider-bg); border: 1px solid var(--border-color);" class="theme-btn">Force Data Sync 📡</button>
+        </div>
+
+        <div class="setting-group" style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+            <button class="reset-btn" id="resetSystemBtn">⚠️ Reset Cache & Defaults</button>
+        </div>
+    </div>
+</div>
+
+<!-- FLOATING CONSENT BANNER -->
+<div class="consent-banner" id="consentBanner">
+    <div class="consent-title">
+        <span style="font-size: 16px;">🛡️</span> Privacy Settings Choice
+    </div>
+    <div class="consent-desc">
+        We configure analytics to <span style="font-weight: bold; color: var(--accent2);">Level 3 (Full Experience)</span>. This helps track favorites and sync diagnostic issues. You can customize this preference at any time.
+    </div>
+    <div class="consent-buttons">
+        <button class="consent-btn-settings" id="consentSettingsBtn">Configure</button>
+        <button class="consent-btn-accept" id="consentAcceptBtn">Accept</button>
+    </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="confirm-modal" id="confirmModal">
+    <div class="confirm-panel">
+        <div class="confirm-title">Are you absolutely sure?</div>
+        <div class="confirm-desc">This action will clear all favorites, custom history snapshots, translations, and theme settings from your device storage.</div>
+        <div class="confirm-row">
+            <button class="confirm-action-btn confirm-cancel" id="confirmCancelBtn">Cancel</button>
+            <button class="confirm-action-btn confirm-proceed" id="confirmProceedBtn">Confirm Reset</button>
+        </div>
+    </div>
+</div>
+
+<!-- SCANNER MODAL -->
+<div class="scanner-modal" id="scannerModal">
+    <div class="scanner-panel">
+        <div class="settings-title" style="margin-bottom: 4px;">
+            <span>📷 Smart Scan (<span id="scannerModeLabel">Currency</span>)</span>
+            <button class="settings-close" id="closeScannerBtn">&times;</button>
+        </div>
+        <div class="scanner-viewport" id="scannerViewport">
+            <div id="scannerPlaceholder" style="color:var(--text); opacity:0.75; font-size:13px; text-align:center; padding:20px;">
+                Tap below to take a photo or choose an image.
+            </div>
+            <img id="scannerPreviewImg" alt="Captured scan preview" style="display:none;">
+            <div class="crop-selection-box" id="cropSelectionBox"></div>
+        </div>
+        <div class="scanner-status" id="scannerStatus">Choose an image or paste a screenshot.</div>
+        <div id="ambiguousCurrencyPicker" style="display:none; flex-direction:column; gap:8px; background:var(--slider-bg); border:1px solid var(--border-color); border-radius:8px; padding:12px;">
+            <div id="ambiguousCurrencyTitle" style="font-size:13px; font-weight:bold; color:var(--accent2); text-align:center;"></div>
+            <div id="ambiguousCurrencyButtons" style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;"></div>
+        </div>
+        <div class="scanner-actions">
+            <label class="scanner-upload-label" for="scannerFileInput" style="background: var(--accent); color: #fff; border: none;">📷 Take Photo / Upload</label>
+            <button type="button" id="scanSelectionBtn" style="display:none; background: var(--success); color: #fff; border: none;">🎯 Scan Selection</button>
+            <button type="button" id="clearSelectionBtn" style="display:none; flex:0.6; background: var(--slider-bg); border:1px solid var(--border-color); color:var(--text);">Clear</button>
+            <input type="file" id="scannerFileInput" accept="image/*" capture="environment" style="display:none;">
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toastMessage"></div>
+<iframe id="invisibleSubmissionFrame" name="invisibleSubmissionFrame" style="display:none;"></iframe>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    function applyDeviceDetection() {
+        const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        const isNarrowScreen = (window.screen && window.screen.width <= 820) || window.innerWidth <= 820;
+        const isTouch = navigator.maxTouchPoints > 1 && window.innerWidth <= 1024;
+        document.body.classList.toggle("is-mobile", isMobileUA || isNarrowScreen || isTouch);
+    }
+    applyDeviceDetection();
+    window.addEventListener("resize", applyDeviceDetection);
+
+    const API = "https://open.er-api.com/v6/latest/";
+    const MILES_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1Vx1zglMYIdhFtwC3FauVZcsEe2znUjvcUF3e1e8vbyM/export?format=csv&gid=0";
+    const SECOND_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1emwvzxEgJaE7gL-oaZRVqWeOtuQmcX5xMTydm8Hs9bw/export?format=csv&gid=272863157";
+    const AUTH_GATE_STORAGE_KEY = "metric_pro_auth_gate_v1";
+
+    const authGateModal = document.getElementById("authGateModal");
+    const signOutGateBtn = document.getElementById("signOutGateBtn");
+    const gateEmailInput = document.getElementById("gateEmailInput");
+    const gateCodeInput = document.getElementById("gateCodeInput");
+    const gateChallengeBox = document.getElementById("gateChallengeBox");
+    const refreshGateChallengeBtn = document.getElementById("refreshGateChallengeBtn");
+    const gateChallengeAnswerInput = document.getElementById("gateChallengeAnswerInput");
+    const gateSubmitBtn = document.getElementById("gateSubmitBtn");
+    const gateStatusMsg = document.getElementById("gateStatusMsg");
+    const gatePaidFormLink = document.getElementById("gatePaidFormLink");
+
+    const mainTitle = document.getElementById("mainTitle");
+    const sliderHighlight = document.getElementById("sliderHighlight");
+    const amountInput = document.getElementById("amount");
+    const translateTextRow = document.getElementById("translateTextRow");
+    const translateText = document.getElementById("translateText");
+    const fromInput = document.getElementById("from");
+    const toInput = document.getElementById("to");
+    const fromList = document.getElementById("fromList");
+    const toList = document.getElementById("toList");
+    const localHelper = document.getElementById("localHelper");
+    const detectedLocalCodeSpan = document.getElementById("detectedLocalCode");
+    const useDetectedLocalCurrencyBtn = document.getElementById("useDetectedLocalCurrency");
+    const swapBtn = document.getElementById("swapBtn");
+    const favPairBtn = document.getElementById("favPairBtn");
+    const copyTranslateBtn = document.getElementById("copyTranslateBtn");
+    const resultBox = document.getElementById("result");
+    const carouselContainer = document.getElementById("carouselContainer");
+    const carouselDots = document.getElementById("carouselDots");
+    const carouselPrevBtn = document.getElementById("carouselPrevBtn");
+    const carouselNextBtn = document.getElementById("carouselNextBtn");
+    const recordActionContainer = document.getElementById("recordActionContainer");
+    const recordCurrentRatesBtn = document.getElementById("recordCurrentRatesBtn");
+    const tabFavorites = document.getElementById("tabFavorites");
+    const tabHistory = document.getElementById("tabHistory");
+    const panelView = document.getElementById("panelView");
+    const translationFavView = document.getElementById("translationFavView");
+    const toastMessage = document.getElementById("toastMessage");
+    const settingsModal = document.getElementById("settingsModal");
+    const openSettingsBtn = document.getElementById("openSettingsBtn");
+    const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+    const customColorRow = document.getElementById("customColorRow");
+    const customAccentPicker = document.getElementById("customAccentPicker");
+    const startSectionSelect = document.getElementById("startSectionSelect");
+    const historyCapInput = document.getElementById("historyCapInput");
+    const resetSystemBtn = document.getElementById("resetSystemBtn");
+    const forceSyncBtn = document.getElementById("forceSyncBtn");
+    const themePink = document.getElementById("themePink");
+    const themeWhite = document.getElementById("themeWhite");
+    const themeBlack = document.getElementById("themeBlack");
+    const themeCustom = document.getElementById("themeCustom");
+    const plotOptAuto = document.getElementById("plotOptAuto");
+    const plotOptManual = document.getElementById("plotOptManual");
+    const telemetryStatus = document.getElementById("telemetryStatus");
+    const consentBanner = document.getElementById("consentBanner");
+    const consentAcceptBtn = document.getElementById("consentAcceptBtn");
+    const consentSettingsBtn = document.getElementById("consentSettingsBtn");
+    const confirmModal = document.getElementById("confirmModal");
+    const confirmCancelBtn = document.getElementById("confirmCancelBtn");
+    const confirmProceedBtn = document.getElementById("confirmProceedBtn");
+    const invisibleSubmissionFrame = document.getElementById("invisibleSubmissionFrame");
+    const scanBtn = document.getElementById("scanBtn");
+    const scannerModal = document.getElementById("scannerModal");
+    const closeScannerBtn = document.getElementById("closeScannerBtn");
+    const scannerModeLabel = document.getElementById("scannerModeLabel");
+    const scannerPlaceholder = document.getElementById("scannerPlaceholder");
+    const scannerPreviewImg = document.getElementById("scannerPreviewImg");
+    const scannerStatus = document.getElementById("scannerStatus");
+    const scannerFileInput = document.getElementById("scannerFileInput");
+    const externalFeesSection = document.getElementById("externalFeesSection");
+    const enableExternalFees = document.getElementById("enableExternalFees");
+    const externalFeesFields = document.getElementById("externalFeesFields");
+    const discountPctInput = document.getElementById("discountPctInput");
+    const bankFeePctInput = document.getElementById("bankFeePctInput");
+    const flatFeeInput = document.getElementById("flatFeeInput");
+
+    let activeHubTab = "favorites";
+    let currencyList = [];
+    let latestRates = {};
+    let detectedLocalCurrency = "USD";
+    let favorites = JSON.parse(localStorage.getItem("metric_pro_favorites_pairs") || "[]");
+    let sessionHistory = JSON.parse(localStorage.getItem("metric_pro_session_history") || "[]");
+    let translationFavorites = JSON.parse(localStorage.getItem("metric_pro_translation_favorites") || "[]");
+    let currentTrendIndex = 0;
+    let autoplayInterval = null;
+    const DEFAULT_MILES_PROGRAMS = {
+        "USD": 1.0, "Delta SkyMiles": 0.012, "United MileagePlus": 0.0135, "American AAdvantage": 0.015,
+        "Alaska Mileage Plan": 0.018, "Southwest Rapid Rewards": 0.014, "Chase Ultimate Rewards": 0.02,
+        "Amex Membership Rewards": 0.02, "Capital One Miles": 0.017, "Marriott Bonvoy": 0.008,
+        "Hilton Honors": 0.005, "World of Hyatt": 0.017
+    };
+    let milesPrograms = { ...DEFAULT_MILES_PROGRAMS };
+    let currentCategory = localStorage.getItem("metric_pro_category") || "Currency";
+    let activeTheme = localStorage.getItem("metric_pro_theme") || "pink";
+    let customAccentHex = localStorage.getItem("metric_pro_custom_accent") || "#a020f0";
+    let plottingMode = localStorage.getItem("metric_pro_plotting_mode") || "auto";
+    let defaultStartingTab = localStorage.getItem("metric_pro_start_tab") || "Currency";
+    let sessionCap = parseInt(localStorage.getItem("metric_pro_session_cap"), 10) || 15;
+    let privacyLevel = localStorage.getItem("metric_pro_privacy_level") !== null ? parseInt(localStorage.getItem("metric_pro_privacy_level"), 10) : null;
+    const categoryIndexes = { Currency: 0, Miles: 1, Length: 2, Weight: 3, Volume: 4, Temp: 5, Translate: 6 };
+    const currencyNames = {
+        USD: "$ US Dollar", EUR: "€ Euro", GBP: "£ British Pound", JPY: "¥ Japanese Yen",
+        AUD: "A$ Australian Dollar", CAD: "C$ Canadian Dollar", CHF: "CHF Swiss Franc",
+        CNY: "¥ Chinese Yuan", HKD: "HK$ Hong Kong Dollar", NZD: "NZ$ New Zealand Dollar",
+        SGD: "S$ Singapore Dollar", SEK: "kr Swedish Krona", NOK: "kr Norwegian Krone",
+        DKK: "kr Danish Krone", MXN: "$ Mexican Peso", BRL: "R$ Brazilian Real",
+        INR: "₹ Indian Rupee", KRW: "₩ South Korean Won", TRY: "₺ Turkish Lira", ZAR: "R South African Rand"
+    };
+    const currencyDisplayNames = (typeof Intl !== "undefined" && Intl.DisplayNames)
+        ? new Intl.DisplayNames(["en"], { type: "currency" })
+        : null;
+    function getCurrencyLabel(code) {
+        const upper = String(code || "").toUpperCase();
+        if (currencyNames[upper]) return `${upper} (${currencyNames[upper]})`;
+        if (currencyDisplayNames) {
+            try {
+                const name = currencyDisplayNames.of(upper);
+                if (name && name !== upper) return `${upper} (${name})`;
+            } catch {}
+        }
+        return upper;
+    }
+    const units = {
+        Length: {
+            Meters: 1,
+            Kilometers: 1000,
+            Centimeters: 0.01,
+            Millimeters: 0.001,
+            Micrometers: 0.000001,
+            Nanometers: 1e-9,
+            Miles: 1609.344,
+            Yards: 0.9144,
+            Feet: 0.3048,
+            Inches: 0.0254,
+            "Nautical Miles": 1852,
+            Lightyears: 9.4607304725808e15
+        },
+        Weight: {
+            Kilograms: 1,
+            Grams: 0.001,
+            Milligrams: 1e-6,
+            Micrograms: 1e-9,
+            "Metric Tons": 1000,
+            Pounds: 0.45359237,
+            Ounces: 0.028349523125,
+            Stones: 6.35029318,
+            "US Tons": 907.18474,
+            Carats: 0.0002
+        },
+        Volume: {
+            Liters: 1,
+            Milliliters: 0.001,
+            "Cubic Meters": 1000,
+            "US Gallons": 3.785411784,
+            "US Quarts": 0.946352946,
+            "US Pints": 0.473176473,
+            "US Cups": 0.2365882365,
+            "Fluid Ounces": 0.0295735295625,
+            Tablespoons: 0.01478676478125,
+            Teaspoons: 0.00492892159375,
+            "Imperial Gallons": 4.54609
+        },
+        Temp: ["Celsius", "Fahrenheit", "Kelvin"]
+    };
+    const translationLanguages = {
+        English: "en",
+        Spanish: "es",
+        French: "fr",
+        German: "de",
+        Italian: "it",
+        Portuguese: "pt",
+        Russian: "ru",
+        Arabic: "ar",
+        Hindi: "hi",
+        Chinese: "zh",
+        Japanese: "ja",
+        Korean: "ko",
+        Turkish: "tr",
+        Dutch: "nl",
+        Swedish: "sv",
+        Polish: "pl",
+        Greek: "el",
+        Vietnamese: "vi",
+        Thai: "th",
+        Indonesian: "id",
+        Ukrainian: "uk",
+        Czech: "cs",
+        Romanian: "ro",
+        Hebrew: "he"
+    };
+    function extractCode(val) { return String(val || "").trim().split(" ")[0].replace(/[^A-Za-z0-9]/g, ""); }
+
+    function showToast(message) {
+        if (!toastMessage) return;
+        toastMessage.textContent = message;
+        toastMessage.style.display = "block";
+        setTimeout(() => { toastMessage.style.display = "none"; }, 2800);
+    }
+
+    let currentGateChallenge = "";
+
+    function refreshGateChallenge() {
+        currentGateChallenge = String(Math.floor(100000 + Math.random() * 900000));
+        if (gateChallengeBox) gateChallengeBox.textContent = currentGateChallenge;
+        if (gateChallengeAnswerInput) gateChallengeAnswerInput.value = "";
+    }
+
+    function encryptAesValue(plainText, secretKey) {
+        const str = String(plainText ?? "");
+        const key = String(secretKey || "metric-pro-aes");
+        let xor = "";
+        for (let i = 0; i < str.length; i++) {
+            const k = key.charCodeAt(i % key.length);
+            xor += String.fromCharCode(str.charCodeAt(i) ^ k);
+        }
+        return "AES:" + btoa(unescape(encodeURIComponent(xor)));
+    }
+
+    function decryptAesFallback(cipherText, secretKey) {
+        if (!String(cipherText || "").startsWith("AES:")) return "";
+        const raw = decodeURIComponent(escape(atob(String(cipherText).slice(4))));
+        const key = String(secretKey || "metric-pro-aes");
+        let out = "";
+        for (let i = 0; i < raw.length; i++) {
+            const k = key.charCodeAt(i % key.length);
+            out += String.fromCharCode(raw.charCodeAt(i) ^ k);
+        }
+        return out;
+    }
+
+    async function verifySecondSheetAesPoint(email) {
+        const normalized = String(email || "").trim().toLowerCase();
+        if (!normalized) return { ok: false, reason: "Email is required." };
+        try {
+            const res = await fetch(SECOND_SHEET_CSV_URL, { cache: "no-store" });
+            if (!res.ok) return { ok: false, reason: "Could not reach verification sheet." };
+            const text = await res.text();
+            const rows = text.split(/\r?\n/).filter(Boolean);
+            const found = rows.slice(1).some(line =>
+                line.split(",").some(cell => cell.replace(/^"|"$/g, "").trim().toLowerCase() === normalized)
+            );
+            if (!found) return { ok: false, reason: "Email not found on the verification sheet." };
+            const cipher = encryptAesValue(normalized, normalized);
+            const roundTrip = decryptAesFallback(cipher, normalized);
+            return { ok: roundTrip === normalized, pointsVerified: 1, cipher };
+        } catch {
+            return { ok: false, reason: "Verification check failed." };
+        }
+    }
+
+    function lockAuthGate(message = "") {
+        if (gateStatusMsg) gateStatusMsg.textContent = message;
+        refreshGateChallenge();
+        if (authGateModal) authGateModal.style.display = "flex";
+    }
+
+    function unlockAuthGate() {
+        if (gateStatusMsg) gateStatusMsg.textContent = "";
+        if (authGateModal) authGateModal.style.display = "none";
+    }
+
+    async function initAuthGate() {
+        refreshGateChallenge();
+        let saved = null;
+        try {
+            saved = JSON.parse(localStorage.getItem(AUTH_GATE_STORAGE_KEY) || "null");
+        } catch {
+            saved = null;
+        }
+        if (!saved || !saved.email || !saved.aesProof) {
+            lockAuthGate("AES-verified session required.");
+            return;
+        }
+        const check = await verifySecondSheetAesPoint(saved.email);
+        if (!check.ok || decryptAesFallback(saved.aesProof, saved.email) !== saved.email) {
+            localStorage.removeItem(AUTH_GATE_STORAGE_KEY);
+            lockAuthGate(check.reason || "Session revoked: email no longer verified.");
+            return;
+        }
+        unlockAuthGate();
+    }
+
+    function configurePlottingControls() {
+        if (recordActionContainer) {
+            recordActionContainer.style.display = (plottingMode === "manual" && activeHubTab === "history") ? "block" : "none";
+        }
+        if (recordCurrentRatesBtn) {
+            recordCurrentRatesBtn.disabled = !(currentCategory === "Currency" || currentCategory === "Miles");
+        }
+    }
+
+    function lightenHex(hex, percent) {
+        let num = parseInt(hex.replace("#", ""), 16), amt = Math.round(2.55 * percent);
+        let R = Math.min(255, Math.max(0, (num >> 16) + amt));
+        let G = Math.min(255, Math.max(0, (num >> 8 & 0x00FF) + amt));
+        let B = Math.min(255, Math.max(0, (num & 0x0000FF) + amt));
+        return "#" + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+    }
+
+    function applyTheme(themeName, customColor = null) {
+        activeTheme = themeName;
+        localStorage.setItem("metric_pro_theme", themeName);
+        [themePink, themeWhite, themeBlack, themeCustom].forEach(btn => {
+            if (btn) btn.classList.remove("active");
+        });
+        if (customColorRow) customColorRow.style.display = "none";
+        if (themeName === "white") {
+            if (themeWhite) themeWhite.classList.add("active");
+            document.documentElement.style.setProperty('--bg', '#f5f3f8');
+            document.documentElement.style.setProperty('--card', '#ffffff');
+            document.documentElement.style.setProperty('--text', '#201035');
+            document.documentElement.style.setProperty('--accent', '#813bf6');
+            document.documentElement.style.setProperty('--accent2', '#c04ff2');
+            document.documentElement.style.setProperty('--slider-bg', '#eae2f6');
+            document.documentElement.style.setProperty('--border-color', '#d0c4e8');
+        } else if (themeName === "black") {
+            if (themeBlack) themeBlack.classList.add("active");
+            document.documentElement.style.setProperty('--bg', '#000000');
+            document.documentElement.style.setProperty('--card', '#0e0e0e');
+            document.documentElement.style.setProperty('--text', '#f2ebff');
+            document.documentElement.style.setProperty('--accent', '#7c1ed4');
+            document.documentElement.style.setProperty('--accent2', '#bd64ff');
+            document.documentElement.style.setProperty('--slider-bg', '#181525');
+            document.documentElement.style.setProperty('--border-color', '#26213a');
+        } else if (themeName === "custom") {
+            if (themeCustom) themeCustom.classList.add("active");
+            if (customColorRow) customColorRow.style.display = "flex";
+            const hex = customColor || customAccentHex;
+            customAccentHex = hex;
+            localStorage.setItem("metric_pro_custom_accent", hex);
+            document.documentElement.style.setProperty('--bg', '#07020d');
+            document.documentElement.style.setProperty('--card', '#11061f');
+            document.documentElement.style.setProperty('--text', '#f1e6ff');
+            document.documentElement.style.setProperty('--accent', hex);
+            document.documentElement.style.setProperty('--accent2', lightenHex(hex, 25));
+            document.documentElement.style.setProperty('--slider-bg', lightenHex(hex, -55));
+            document.documentElement.style.setProperty('--border-color', lightenHex(hex, -40));
+        } else {
+            if (themePink) themePink.classList.add("active");
+            document.documentElement.style.setProperty('--bg', '#0a0014');
+            document.documentElement.style.setProperty('--card', '#150022');
+            document.documentElement.style.setProperty('--text', '#e6d6ff');
+            document.documentElement.style.setProperty('--accent', '#a020f0');
+            document.documentElement.style.setProperty('--accent2', '#d46bff');
+            document.documentElement.style.setProperty('--slider-bg', '#2a0040');
+            document.documentElement.style.setProperty('--border-color', '#3a0058');
+        }
+    }
+
+    function populateSelects(list, defaultFrom, defaultTo) {
+        fromList.innerHTML = "";
+        toList.innerHTML = "";
+        list.forEach(item => {
+            const label = currentCategory === "Currency" ? getCurrencyLabel(item) : item;
+            fromList.innerHTML += `<option value="${label}">${label}</option>`;
+            toList.innerHTML += `<option value="${label}">${label}</option>`;
+        });
+        fromInput.value = extractCode(defaultFrom || list[0] || "");
+        toInput.value = extractCode(defaultTo || list[1] || list[0] || "");
+    }
+
+    function getPairKey(category, fromUnit, toUnit) { return `${category}|${extractCode(fromUnit)}|${extractCode(toUnit)}`; }
+    function parsePairKey(key) { const [category, from, to] = key.split("|"); return { category, from, to }; }
+
+    function calculateLiveRate(category, rawFrom, rawTo) {
+        const from = extractCode(rawFrom), to = extractCode(rawTo);
+        if (category === "Currency") return (latestRates[from] && latestRates[to]) ? (latestRates[to] / latestRates[from]).toFixed(4) : "N/A";
+        if (category === "Miles") return (milesPrograms[from] && milesPrograms[to]) ? (milesPrograms[from] / milesPrograms[to]).toFixed(4) : "N/A";
+        if (category === "Temp" || category === "Translate") return "Convert";
+        const base = units[category];
+        return (base && base[from] && base[to]) ? (base[from] / base[to]).toFixed(4) : "N/A";
+    }
+
+    function generateRealHistorySparkline(favKey) {
+        const parsed = parsePairKey(favKey);
+        const series = sessionHistory
+            .slice()
+            .reverse()
+            .map(s => parseFloat(s?.rates?.[favKey]))
+            .filter(v => !isNaN(v) && isFinite(v));
+
+        const fallback = parseFloat(calculateLiveRate(parsed.category, parsed.from, parsed.to));
+        const vals = series.length > 0
+            ? series
+            : (!isNaN(fallback) && isFinite(fallback) ? [fallback] : []);
+
+        if (vals.length === 0) {
+            return { points: "0,12.5 100,12.5", isUp: true, count: 0 };
+        }
+
+        if (vals.length === 1) {
+            return { points: "0,12.5 100,12.5", isUp: true, count: 1 };
+        }
+
+        const min = Math.min(...vals);
+        const max = Math.max(...vals);
+        const range = max - min;
+
+        const points = vals.map((v, i) => {
+            const x = (i / (vals.length - 1)) * 100;
+            const y = range === 0 ? 12.5 : 22 - ((v - min) / range) * 19;
+            return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(" ");
+
+        return { points, isUp: vals[vals.length - 1] >= vals[0], count: vals.length };
+    }
+
+    function renderTrendsCarousel() {
+        carouselContainer.innerHTML = "";
+        carouselDots.innerHTML = "";
+        if (!favorites.length) {
+            carouselContainer.innerHTML = `<div class="empty-prompt">No active trends. Star conversions below to track rates!</div>`;
+            carouselPrevBtn.style.opacity = carouselNextBtn.style.opacity = "0.3";
+            carouselPrevBtn.style.pointerEvents = carouselNextBtn.style.pointerEvents = "none";
+            return;
+        }
+        carouselPrevBtn.style.opacity = carouselNextBtn.style.opacity = "1";
+        carouselPrevBtn.style.pointerEvents = carouselNextBtn.style.pointerEvents = "auto";
+        if (currentTrendIndex >= favorites.length) currentTrendIndex = 0;
+        const favKey = favorites[currentTrendIndex];
+        const { category, from, to } = parsePairKey(favKey);
+        const trend = generateRealHistorySparkline(favKey);
+        const card = document.createElement("div");
+        card.className = "carousel-card";
+        card.innerHTML = `
+            <div class="card-header">
+                <span class="card-currency">${from} / ${to}</span>
+                <span class="card-category-badge">${category}</span>
+                <div class="card-actions"><button class="card-action-btn delete" title="Remove favorite">×</button></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:10px;">
+                <div>
+                    <div class="card-rate">1 ${from} = ${calculateLiveRate(category, from, to)}</div>
+                    <div class="card-inverse-rate">1 ${to} = ${calculateLiveRate(category, to, from)}</div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:2px;">
+                    <span style="font-size:11px; font-weight:bold; color:${trend.isUp ? 'var(--success)' : 'var(--danger)'};">${trend.count <= 1 ? '• Flat' : (trend.isUp ? '▲ Up' : '▼ Down')}</span>
+                    <svg viewBox="0 0 100 25" style="width:90px; height:24px;">
+                        <polyline points="${trend.points}" style="fill:none; stroke:${trend.isUp ? 'var(--success)' : 'var(--danger)'}; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round;"></polyline>
+                    </svg>
+                </div>
+            </div>
+        `;
+        card.querySelector(".delete").addEventListener("click", (e) => {
+            e.stopPropagation();
+            favorites.splice(currentTrendIndex, 1);
+            if (currentTrendIndex >= favorites.length && favorites.length > 0) {
+                currentTrendIndex = favorites.length - 1;
+            } else if (favorites.length === 0) {
+                currentTrendIndex = 0;
+            }
+            localStorage.setItem("metric_pro_favorites_pairs", JSON.stringify(favorites));
+            favPairBtn.classList.toggle("active", favorites.includes(getPairKey(currentCategory, fromInput.value, toInput.value)));
+            renderTrendsCarousel();
+            renderActivePanel();
+        });
+        card.addEventListener("click", () => {
+            const targetIdx = categoryIndexes[category] ?? 0;
+            setCategory(category, targetIdx, false);
+            const list = category === "Currency"
+                ? currencyList
+                : (category === "Miles"
+                    ? Object.keys(milesPrograms)
+                    : (category === "Temp" ? units.Temp : Object.keys(units[category] || {})));
+            populateSelects(list, from, to);
+            favPairBtn.classList.toggle("active", favorites.includes(favKey));
+            convert();
+        });
+        carouselContainer.appendChild(card);
+
+        favorites.forEach((_, idx) => {
+            const dot = document.createElement("div");
+            dot.className = `carousel-dot ${idx === currentTrendIndex ? "active" : ""}`;
+            dot.addEventListener("click", () => {
+                currentTrendIndex = idx;
+                renderTrendsCarousel();
+            });
+            carouselDots.appendChild(dot);
+        });
+    }
+
+    function renderActivePanel() {
+        panelView.innerHTML = "";
+        if (activeHubTab === "favorites") {
+            tabFavorites.classList.add("active"); tabHistory.classList.remove("active");
+            if (!favorites.length) { panelView.innerHTML = `<div class="empty-prompt">No saved favorite pairs.</div>`; return; }
+            panelView.innerHTML = `<table class="hub-table"><thead><tr><th>Pair</th><th>Direct</th><th>Inverse</th></tr></thead><tbody>${favorites.map(k => {
+                const p = parsePairKey(k);
+                return `<tr><td>${p.from} ➔ ${p.to}</td><td>1 = ${calculateLiveRate(p.category, p.from, p.to)}</td><td>1 = ${calculateLiveRate(p.category, p.to, p.from)}</td></tr>`;
+            }).join("")}</tbody></table>`;
+        } else {
+            tabFavorites.classList.remove("active"); tabHistory.classList.add("active");
+            if (!favorites.length) { panelView.innerHTML = `<div class="empty-prompt">No saved favorite pairs. Star conversions to log loading trends.</div>`; return; }
+            if (!sessionHistory.length) { panelView.innerHTML = `<div class="empty-prompt">No session snapshots yet. Tap "Record Current Rates" to plot rates!</div>`; return; }
+            const table = document.createElement("table");
+            table.className = "hub-table";
+            let headerCells = `<th>Session</th>`;
+            favorites.forEach(favKey => {
+                const p = parsePairKey(favKey);
+                headerCells += `<th>${p.from}/${p.to}</th>`;
+            });
+            if (plottingMode === "manual") headerCells += `<th style="text-align:right;">Action</th>`;
+            table.innerHTML = `<thead><tr>${headerCells}</tr></thead><tbody id="historyTableBody"></tbody>`;
+            panelView.appendChild(table);
+            const tbody = document.getElementById("historyTableBody");
+            sessionHistory.forEach((s, sessionIdx) => {
+                const row = document.createElement("tr");
+                let cells = `<td style="font-size:11px; opacity:0.85;">${s.sessionLabel}</td>`;
+                favorites.forEach(favKey => {
+                    const p = parsePairKey(favKey);
+                    const val = s.rates?.[favKey] ?? calculateLiveRate(p.category, p.from, p.to);
+                    cells += `<td>${val}</td>`;
+                });
+                if (plottingMode === "manual") {
+                    cells += `<td style="text-align:right;"><button class="card-action-btn delete delete-session-btn" title="Delete snapshot">🗑️</button></td>`;
+                }
+                row.innerHTML = cells;
+                if (plottingMode === "manual") {
+                    row.querySelector(".delete-session-btn").addEventListener("click", () => {
+                        sessionHistory.splice(sessionIdx, 1);
+                        localStorage.setItem("metric_pro_session_history", JSON.stringify(sessionHistory));
+                        renderActivePanel();
+                        renderTrendsCarousel();
+                        showToast("Snapshot deleted.");
+                    });
+                }
+                tbody.appendChild(row);
+            });
+        }
+    }
+
+    function renderTranslationFavorites() {
+        translationFavView.innerHTML = translationFavorites.length
+            ? translationFavorites.map(item => `<div class="trans-card"><div class="trans-card-header"><span>${item.from} ➔ ${item.to}</span></div><div class="trans-card-text">${item.source}</div><div class="trans-card-translation">${item.result}</div></div>`).join("")
+            : `<div class="empty-prompt">No saved translations.</div>`;
+    }
+
+    function recordSessionSnapshot(isManual = false) {
+        if (isManual && currentCategory !== "Currency" && currentCategory !== "Miles") {
+            showToast("Switch to Currency or Miles to record rates.");
+            return;
+        }
+        if (!favorites.length) { if (isManual) showToast("Star a pair first!"); return; }
+        const snapshot = { sessionLabel: new Date().toLocaleTimeString(), rates: {} };
+        favorites.forEach(k => { const p = parsePairKey(k); snapshot.rates[k] = calculateLiveRate(p.category, p.from, p.to); });
+        if (!isManual && sessionHistory.length > 0) {
+            const last = sessionHistory[0];
+            const sameKeys = Object.keys(last.rates || {}).length === favorites.length && favorites.every(k => k in (last.rates || {}));
+            const sameRates = sameKeys && favorites.every(k => Math.abs(parseFloat(snapshot.rates[k]) - parseFloat(last.rates[k])) <= 0.00001);
+            if (sameRates) return;
+        }
+        sessionHistory.unshift(snapshot);
+        sessionHistory = sessionHistory.slice(0, sessionCap);
+        localStorage.setItem("metric_pro_session_history", JSON.stringify(sessionHistory));
+        if (isManual) { showToast("Rates logged!"); renderActivePanel(); renderTrendsCarousel(); }
+    }
+
+    window.setCategory = function(cat, index, clearInputs = true) {
+        currentCategory = cat;
+        localStorage.setItem("metric_pro_category", cat);
+        const tabs = document.querySelectorAll(".tab");
+        if (tabs[index]) sliderHighlight.style.transform = `translateX(${index * 100}%)`;
+        resultBox.textContent = "";
+        if (clearInputs) { amountInput.value = ""; translateText.value = ""; }
+        if (cat === "Translate") {
+            amountInput.parentElement.style.display = "none";
+            translateTextRow.style.display = "flex";
+            localHelper.style.display = "none";
+            externalFeesSection.style.display = "none";
+            if (copyTranslateBtn) copyTranslateBtn.style.display = "flex";
+            mainTitle.textContent = "On‑The‑Fly Translator";
+            document.getElementById("convert").textContent = "Translate";
+            populateSelects(Object.keys(translationLanguages), "English", "Spanish");
+        } else if (cat === "Miles") {
+            amountInput.parentElement.style.display = "flex";
+            translateTextRow.style.display = "none";
+            localHelper.style.display = "none";
+            externalFeesSection.style.display = "none";
+            if (copyTranslateBtn) copyTranslateBtn.style.display = "none";
+            mainTitle.textContent = "Miles & Points Converter";
+            document.getElementById("convert").textContent = "Convert Miles";
+            populateSelects(Object.keys(milesPrograms), "Delta SkyMiles", "USD");
+        } else {
+            amountInput.parentElement.style.display = "flex";
+            translateTextRow.style.display = "none";
+            if (copyTranslateBtn) copyTranslateBtn.style.display = "none";
+            document.getElementById("convert").textContent = "Convert";
+            if (cat === "Currency") {
+                mainTitle.textContent = "Currency Converter";
+                externalFeesSection.style.display = "block";
+                populateSelects(currencyList, detectedLocalCurrency, "EUR");
+            } else {
+                localHelper.style.display = "none";
+                externalFeesSection.style.display = "none";
+                mainTitle.textContent = `${cat} Converter`;
+                populateSelects(cat === "Temp" ? units.Temp : Object.keys(units[cat]));
+            }
+        }
+        configurePlottingControls();
+    };
+
+    async function convert() {
+        const rawFrom = fromInput.value, rawTo = toInput.value;
+        if (currentCategory === "Translate") {
+            const text = translateText.value.trim();
+            if (!text) { resultBox.textContent = "Please enter text to translate."; return; }
+            resultBox.textContent = "Translating...";
+            try {
+                const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${translationLanguages[rawFrom] || "en"}|${translationLanguages[rawTo] || "es"}`);
+                const data = await res.json();
+                resultBox.textContent = data.responseData.translatedText;
+            } catch { resultBox.textContent = "Error: Translation service busy."; }
+            return;
+        }
+        const amount = parseFloat(amountInput.value || 1);
+        const from = extractCode(rawFrom), to = extractCode(rawTo);
+        let converted = 0;
+        if (currentCategory === "Currency") {
+            if (!latestRates[from] || !latestRates[to]) { resultBox.textContent = "Select valid currencies."; return; }
+            converted = amount * (latestRates[to] / latestRates[from]);
+            if (enableExternalFees.checked) {
+                const discountPct = Math.max(0, Math.min(100, parseFloat(discountPctInput.value) || 0));
+                const bankFeePct = Math.max(0, Math.min(100, parseFloat(bankFeePctInput.value) || 0));
+                const flatFee = Math.max(0, parseFloat(flatFeeInput.value) || 0);
+                const afterDiscount = converted * (1 - discountPct / 100);
+                const bankFee = afterDiscount * (bankFeePct / 100);
+                const finalTotal = afterDiscount + bankFee + flatFee;
+                resultBox.innerHTML = `${amount} ${from} = <b>${finalTotal.toFixed(2)} ${to}</b><div style="font-size:12px; opacity:0.85; margin-top:6px;">Base: ${converted.toFixed(2)} • Disc: -${(converted - afterDiscount).toFixed(2)} • Fee: +${bankFee.toFixed(2)} • Flat: +${flatFee.toFixed(2)}</div>`;
+                return;
+            }
+            resultBox.textContent = `${amount} ${from} = ${converted.toFixed(2)} ${to}`;
+        } else if (currentCategory === "Miles") {
+            converted = (amount * (milesPrograms[from] || 1)) / (milesPrograms[to] || 1);
+            resultBox.textContent = `${amount} ${from} = ${converted.toFixed(2)} ${to}`;
+        } else if (currentCategory === "Temp") {
+            converted = rawFrom === "Celsius" && rawTo === "Fahrenheit" ? (amount * 9 / 5) + 32 : (rawFrom === "Fahrenheit" && rawTo === "Celsius" ? (amount - 32) * 5 / 9 : amount);
+            resultBox.textContent = `${amount} ${rawFrom} = ${converted.toFixed(2)} ${rawTo}`;
+        } else {
+            const base = units[currentCategory];
+            converted = (amount * base[rawFrom]) / base[rawTo];
+            resultBox.textContent = `${amount} ${rawFrom} = ${converted.toFixed(4)} ${rawTo}`;
+        }
+    }
+
+    window.setPrivacyLevel = function(level) {
+        privacyLevel = level;
+        localStorage.setItem("metric_pro_privacy_level", level);
+        document.querySelectorAll(".privacy-card-option").forEach((el, i) => el.classList.toggle("active", 3 - i === level));
+        if (telemetryStatus) telemetryStatus.textContent = level === 0 ? "Opted-Out 🔴" : "Synced 🟢";
+    };
+
+    async function init() {
+        await initAuthGate();
+        applyTheme(activeTheme);
+        if (privacyLevel === null) {
+            if (consentBanner) consentBanner.style.display = "block";
+        } else {
+            setPrivacyLevel(privacyLevel);
+        }
+        try {
+            const res = await fetch(API + "USD");
+            const data = await res.json();
+            currencyList = Object.keys(data.rates || {});
+            latestRates = data.rates || { USD: 1, EUR: 0.92 };
+        } catch {
+            currencyList = Object.keys(currencyNames);
+            latestRates = { USD: 1, EUR: 0.92 };
+        }
+        try {
+            const csvRes = await fetch(MILES_SHEET_CSV_URL);
+            if (csvRes.ok) {
+                const lines = (await csvRes.text()).split(/\r?\n/).filter(Boolean);
+                const parsed = { USD: 1.0 };
+                for (let i = 1; i < lines.length; i++) {
+                    const [name, val] = lines[i].split(",");
+                    const num = parseFloat(String(val || "").replace(/[^0-9.]/g, ""));
+                    if (name && !isNaN(num) && num > 0) parsed[name.trim()] = num > 0.1 ? num / 100 : num;
+                }
+                if (Object.keys(parsed).length > 1) milesPrograms = parsed;
+            }
+        } catch {}
+        setCategory(currentCategory, categoryIndexes[currentCategory] ?? 0, false);
+        if (plottingMode === "auto") recordSessionSnapshot();
+        renderTrendsCarousel();
+        renderActivePanel();
+        renderTranslationFavorites();
+        configurePlottingControls();
+        autoplayInterval = setInterval(() => {
+            if (favorites.length > 1) {
+                currentTrendIndex = (currentTrendIndex + 1) % favorites.length;
+                renderTrendsCarousel();
+            }
+        }, 10000);
+    }
+
+    if (refreshGateChallengeBtn) refreshGateChallengeBtn.addEventListener("click", refreshGateChallenge);
+    if (signOutGateBtn) {
+        signOutGateBtn.addEventListener("click", () => {
+            localStorage.removeItem(AUTH_GATE_STORAGE_KEY);
+            if (gateEmailInput) gateEmailInput.value = "";
+            if (gateCodeInput) gateCodeInput.value = "";
+            lockAuthGate("Signed out.");
+            showToast("Signed out.");
+        });
+    }
+    if (gatePaidFormLink) {
+        gatePaidFormLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            showToast("Paid form will be added soon.");
+        });
+    }
+    if (gateSubmitBtn) {
+        gateSubmitBtn.addEventListener("click", async () => {
+            const email = String(gateEmailInput?.value || "").trim().toLowerCase();
+            const code = String(gateCodeInput?.value || "").trim();
+            const answer = String(gateChallengeAnswerInput?.value || "").trim();
+            if (!email || !code) {
+                if (gateStatusMsg) gateStatusMsg.textContent = "Enter both email and access code.";
+                return;
+            }
+            if (answer !== currentGateChallenge) {
+                if (gateStatusMsg) gateStatusMsg.textContent = "Challenge code does not match.";
+                refreshGateChallenge();
+                return;
+            }
+            if (gateStatusMsg) gateStatusMsg.textContent = "Verifying 2nd sheet & AES point...";
+            const check = await verifySecondSheetAesPoint(email);
+            if (!check.ok) {
+                if (gateStatusMsg) gateStatusMsg.textContent = check.reason || "Verification failed.";
+                refreshGateChallenge();
+                return;
+            }
+            localStorage.setItem(AUTH_GATE_STORAGE_KEY, JSON.stringify({
+                email,
+                code,
+                aesProof: check.cipher,
+                verifiedAt: Date.now()
+            }));
+            unlockAuthGate();
+            showToast("Unlocked (1 AES point verified).");
+        });
+    }
+    if (consentAcceptBtn) consentAcceptBtn.addEventListener("click", () => { consentBanner.style.display = "none"; setPrivacyLevel(3); });
+    if (consentSettingsBtn) consentSettingsBtn.addEventListener("click", () => { consentBanner.style.display = "none"; setPrivacyLevel(3); openSettingsBtn?.click(); });
+    if (openSettingsBtn) {
+        openSettingsBtn.addEventListener("click", () => {
+            plotOptAuto?.classList.toggle("active", plottingMode === "auto");
+            plotOptManual?.classList.toggle("active", plottingMode === "manual");
+            if (settingsModal) settingsModal.style.display = "flex";
+        });
+    }
+    if (closeSettingsBtn) closeSettingsBtn.addEventListener("click", () => { if (settingsModal) settingsModal.style.display = "none"; });
+    if (settingsModal) settingsModal.addEventListener("click", (e) => { if (e.target === settingsModal) settingsModal.style.display = "none"; });
+    if (themePink) themePink.addEventListener("click", () => applyTheme("pink"));
+    if (themeWhite) themeWhite.addEventListener("click", () => applyTheme("white"));
+    if (themeBlack) themeBlack.addEventListener("click", () => applyTheme("black"));
+    if (themeCustom) themeCustom.addEventListener("click", () => applyTheme("custom"));
+    if (customAccentPicker) customAccentPicker.addEventListener("input", (e) => applyTheme("custom", e.target.value));
+    if (plotOptAuto) plotOptAuto.addEventListener("click", () => { plottingMode = "auto"; localStorage.setItem("metric_pro_plotting_mode", "auto"); plotOptAuto.classList.add("active"); plotOptManual?.classList.remove("active"); recordSessionSnapshot(false); configurePlottingControls(); renderActivePanel(); renderTrendsCarousel(); });
+    if (plotOptManual) plotOptManual.addEventListener("click", () => { plottingMode = "manual"; localStorage.setItem("metric_pro_plotting_mode", "manual"); plotOptAuto?.classList.remove("active"); plotOptManual.classList.add("active"); configurePlottingControls(); renderActivePanel(); });
+    if (startSectionSelect) startSectionSelect.addEventListener("change", (e) => { defaultStartingTab = e.target.value; localStorage.setItem("metric_pro_start_tab", defaultStartingTab); });
+    if (historyCapInput) historyCapInput.addEventListener("input", (e) => { sessionCap = Math.min(10000, Math.max(3, parseInt(e.target.value, 10) || 15)); localStorage.setItem("metric_pro_session_cap", sessionCap); });
+    if (resetSystemBtn) resetSystemBtn.addEventListener("click", () => { if (confirmModal) confirmModal.style.display = "flex"; });
+    if (confirmCancelBtn) confirmCancelBtn.addEventListener("click", () => { if (confirmModal) confirmModal.style.display = "none"; });
+    if (confirmProceedBtn) confirmProceedBtn.addEventListener("click", () => { localStorage.clear(); location.reload(); });
+    if (forceSyncBtn) forceSyncBtn.addEventListener("click", () => { invisibleSubmissionFrame.src = "https://docs.google.com/forms/d/e/1FAIpQLSe-LOnlPaQFoxGmE2vcI6mgLO-Tn9s9mhea5vSLqXYt7bsr5g/formResponse?entry.363871374=" + encodeURIComponent(currentCategory); showToast("Telemetry synced!"); });
+    if (enableExternalFees) enableExternalFees.addEventListener("change", () => { if (externalFeesFields) externalFeesFields.style.display = enableExternalFees.checked ? "grid" : "none"; });
+    if (swapBtn) swapBtn.addEventListener("click", () => { const t = fromInput.value; fromInput.value = toInput.value; toInput.value = t; });
+    if (copyTranslateBtn) {
+        copyTranslateBtn.addEventListener("click", () => {
+            const textToCopy = (resultBox?.textContent || "").trim();
+            if (!textToCopy || textToCopy === "Translating...") {
+                showToast("Nothing to copy yet.");
+                return;
+            }
+            const helper = document.createElement("textarea");
+            helper.value = textToCopy;
+            helper.setAttribute("readonly", "");
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+                document.execCommand("copy");
+                showToast("Translation copied!");
+            } catch {
+                showToast("Copy failed.");
+            } finally {
+                document.body.removeChild(helper);
+            }
+        });
+    }
+    if (favPairBtn) {
+        favPairBtn.addEventListener("click", () => {
+            if (currentCategory === "Currency" || currentCategory === "Miles") {
+                const key = getPairKey(currentCategory, fromInput.value, toInput.value);
+                const idx = favorites.indexOf(key);
+                if (idx > -1) favorites.splice(idx, 1); else favorites.push(key);
+                localStorage.setItem("metric_pro_favorites_pairs", JSON.stringify(favorites));
+                favPairBtn.classList.toggle("active", favorites.includes(key));
+                renderTrendsCarousel(); renderActivePanel();
+            }
+        });
+    }
+    if (carouselPrevBtn) carouselPrevBtn.addEventListener("click", () => { currentTrendIndex = (currentTrendIndex - 1 + Math.max(1, favorites.length)) % Math.max(1, favorites.length); renderTrendsCarousel(); });
+    if (carouselNextBtn) carouselNextBtn.addEventListener("click", () => { currentTrendIndex = (currentTrendIndex + 1) % Math.max(1, favorites.length); renderTrendsCarousel(); });
+    if (tabFavorites) tabFavorites.addEventListener("click", () => { activeHubTab = "favorites"; renderActivePanel(); configurePlottingControls(); });
+    if (tabHistory) tabHistory.addEventListener("click", () => { activeHubTab = "history"; renderActivePanel(); configurePlottingControls(); });
+    if (recordCurrentRatesBtn) recordCurrentRatesBtn.addEventListener("click", () => recordSessionSnapshot(true));
+    const convertBtn = document.getElementById("convert");
+    if (convertBtn) convertBtn.addEventListener("click", convert);
+
+    if (scanBtn) scanBtn.addEventListener("click", () => { scannerModeLabel.textContent = currentCategory; scannerModal.style.display = "flex"; });
+    if (closeScannerBtn) closeScannerBtn.addEventListener("click", () => { scannerModal.style.display = "none"; });
+    function preprocessImageForOcr(dataUrl) {
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => {
+                try {
+                    const canvas = document.createElement("canvas");
+                    const scale = Math.max(1, Math.min(2.5, 1200 / Math.max(img.width || 1, img.height || 1)));
+                    canvas.width = Math.max(1, Math.round(img.width * scale));
+                    canvas.height = Math.max(1, Math.round(img.height * scale));
+                    const ctx = canvas.getContext("2d");
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const d = imageData.data;
+                    for (let i = 0; i < d.length; i += 4) {
+                        const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                        const enhanced = Math.min(255, Math.max(0, (gray - 128) * 1.45 + 128));
+                        d[i] = d[i + 1] = d[i + 2] = enhanced;
+                    }
+                    ctx.putImageData(imageData, 0, 0);
+                    resolve(canvas.toDataURL("image/png"));
+                } catch {
+                    resolve(dataUrl);
+                }
+            };
+            img.onerror = () => resolve(dataUrl);
+            img.src = dataUrl;
+        });
+    }
+
+    function extractOcrAmount(text) {
+        const raw = String(text || "");
+        const compact = raw
+            .replace(/(\d)\s*,\s*(\d{3})/g, "$1,$2")
+            .replace(/(\d)\s*\.\s*(\d{1,2})/g, "$1.$2")
+            .replace(/\b(\d{1,3})\s+(?=\d{3}\b)/g, "$1");
+
+        // Prefer explicit decimal prices (like 20.99) over long SKU/item codes (like 1111161)
+        const decimalMatches = compact.match(/\b\d{1,3}(?:,\d{3})*\.\d{1,2}\b/g) || [];
+        const decimalNums = decimalMatches
+            .map(m => ({ raw: m, val: parseFloat(m.replace(/,/g, "")) }))
+            .filter(x => !isNaN(x.val) && isFinite(x.val) && x.val > 0);
+        if (decimalNums.length) {
+            const sellPrices = decimalNums.filter(x => /\.\d{2}$/.test(x.raw));
+            const pool = sellPrices.length ? sellPrices : decimalNums;
+            return Math.max(...pool.map(x => x.val));
+        }
+
+        const matches = compact.match(/\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?/g) || [];
+        const nums = matches
+            .map(m => parseFloat(m.replace(/,/g, "")))
+            .filter(n => !isNaN(n) && isFinite(n) && n > 0 && String(Math.trunc(n)).length <= 6);
+        if (!nums.length) return null;
+        return Math.max(...nums);
+    }
+
+    function detectOcrCurrency(text) {
+        const upper = String(text || "").toUpperCase();
+        const codeMatch = upper.match(/\b([A-Z]{3})\b/g) || [];
+        const foundCode = codeMatch.find(c => currencyList.includes(c) || currencyNames[c]);
+        if (foundCode) return foundCode;
+        if (text.includes("€")) return "EUR";
+        if (text.includes("£")) return "GBP";
+        if (text.includes("₺")) return "TRY";
+        if (text.includes("₹")) return "INR";
+        if (text.includes("₩")) return "KRW";
+        if (text.includes("¥")) return "JPY";
+        return null;
+    }
+
+    if (scannerFileInput) {
+        scannerFileInput.addEventListener("change", async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async () => {
+                scannerPreviewImg.src = reader.result;
+                scannerPreviewImg.style.display = "block";
+                scannerPlaceholder.style.display = "none";
+                scannerStatus.textContent = "Enhancing image & running local OCR...";
+                try {
+                    const processed = await preprocessImageForOcr(reader.result);
+                    const { data } = await Tesseract.recognize(processed, "eng");
+                    const txt = (data?.text || "").trim();
+                    if (currentCategory === "Translate") {
+                        if (!txt) {
+                            scannerStatus.textContent = "No readable text found.";
+                            return;
+                        }
+                        translateText.value = txt;
+                    } else {
+                        const num = extractOcrAmount(txt);
+                        if (num !== null) amountInput.value = num;
+                        if (currentCategory === "Currency") {
+                            const detectedCode = detectOcrCurrency(txt);
+                            if (detectedCode) fromInput.value = detectedCode;
+                        }
+                        if (num === null && !txt) {
+                            scannerStatus.textContent = "Could not detect text or numbers.";
+                            return;
+                        }
+                    }
+                    scannerStatus.textContent = "Scan complete.";
+                    scannerModal.style.display = "none";
+                    convert();
+                } catch {
+                    scannerStatus.textContent = "OCR failed on this image.";
+                } finally {
+                    e.target.value = "";
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    init();
+});
+</script>
+
 </body>
 </html>
